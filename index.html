@@ -5,18 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sowat Kheang — Red Team Operator</title>
     <link rel="icon" href="https://shadowroot23.sirv.com/Images/logo.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;550;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-
-    <div class="glow-orb"></div>
-    <div class="glow-orb-2"></div>
 
     <!-- ═══════ NAV ═══════ -->
     <nav>
         <div class="nav-inner">
-            <a class="logo" href="#top">SOWAT<span>://KHEANG</span></a>
+            <a class="logo" href="#top">
+                <img src="https://shadowroot23.sirv.com/Images/logo.png" alt="" width="28" height="28">
+                <span class="logo-word">shadowroot<span>23</span></span>
+            </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#about">About</a></li>
                 <li><a href="#works">Works</a></li>
@@ -28,7 +31,7 @@
                 <li><a href="#htb">HTB</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -38,57 +41,76 @@
     <section class="hero" id="top">
         <div class="hero-inner">
             <div class="hero-text">
-                <div class="hero-tag">Red Team Operator</div>
+                <div class="hero-tag">DevOps | Security</div>
                 <h1>
-                    <span class="red">Sowat</span><br>
-                    <span class="outline">Kheang</span>
+                    <span class="given">Соват</span>
+                    <span class="family">Кеанг</span>
                 </h1>
                 <p class="hero-desc">
                     DevOps Engineer and Erasmus Mundus <strong>CyberMACS</strong> graduate, specializing in web application and API security. Builder and breaker — I've written the systems that get tested.
                 </p>
                 <div class="hero-buttons">
-                    <a class="btn btn-primary" href="#contact">Get In Touch</a>
-                    <a class="btn btn-ghost" href="#about">Explore Profile</a>
+                    <a class="btn btn-primary" href="#contact">Get in touch</a>
+                    <a class="btn btn-ghost" href="#about">Read the profile</a>
                 </div>
             </div>
 
-            <div class="hero-terminal">
-                <div class="terminal-bar">
-                    <div class="terminal-dot r"></div>
-                    <div class="terminal-dot y"></div>
-                    <div class="terminal-dot g"></div>
-                    <span class="terminal-title">sowat@kali:~/about</span>
+            <div class="readout">
+                <div class="readout-head">
+                    <img src="https://shadowroot23.sirv.com/Images/logo.png" alt="shadowroot23" width="24" height="24">
+                    <span class="live">Active</span>
                 </div>
-                <div class="terminal-body">
-                    <span class="comment"># whoami</span><br>
-                    <span class="prompt">$</span> <span class="cmd">cat profile.txt</span><br>
-                    <span class="output">Name: Sowat Kheang</span><br>
-                    <span class="output">Role: DevOps | Security</span><br>
-                    <span class="output">Education: CyberMACS Erasmus Mundus (2024–2026)</span><br>
-                    <span class="output">Background: Former Senior Software Developer (5+ yrs)</span><br>
-                    <span class="output">Status: <span style="color:var(--green)">●</span> Active</span><br><br>
-                    <span class="comment"># arsenal</span><br>
-                    <span class="prompt">$</span> <span class="cmd">cat /etc/arsenal</span><br>
-                    <span class="flag">[+] Recon: Nmap | Amass | Subfinder</span><br>
-                    <span class="flag">[+] Exploit: Burp Suite | Metasploit | SQLMap</span><br>
-                    <span class="flag">[+] Post-Ex: Mimikatz | BloodHound</span><br>
-                    <span class="flag">[+] Web: OWASP ZAP | Gobuster | ffuf</span><br>
-                    <span class="flag">[+] Dev: Flutter | Laravel | Spring | Angular</span><br><br>
-                    <span class="prompt">$</span> <span class="cursor-blink"></span>
-                </div>
+                <dl class="readout-rows">
+                    <div class="readout-row">
+                        <dt>Role</dt>
+                        <dd>DevOps engineer, application and API security</dd>
+                    </div>
+                    <div class="readout-row">
+                        <dt>Education</dt>
+                        <dd>CyberMACS Erasmus Mundus, 2024&ndash;2026</dd>
+                    </div>
+                    <div class="readout-row">
+                        <dt>Background</dt>
+                        <dd>Senior software developer, 5+ years</dd>
+                    </div>
+                </dl>
+                <p class="readout-split">Tooling I reach for</p>
+                <dl class="readout-rows">
+                    <div class="readout-row">
+                        <dt>Recon</dt>
+                        <dd class="chips"><span>Nmap</span><span>Amass</span><span>Subfinder</span></dd>
+                    </div>
+                    <div class="readout-row">
+                        <dt>Exploitation</dt>
+                        <dd class="chips"><span>Burp Suite</span><span>Metasploit</span><span>SQLMap</span></dd>
+                    </div>
+                    <div class="readout-row">
+                        <dt>Post-exploit</dt>
+                        <dd class="chips"><span>Mimikatz</span><span>BloodHound</span></dd>
+                    </div>
+                    <div class="readout-row">
+                        <dt>Web</dt>
+                        <dd class="chips"><span>OWASP ZAP</span><span>Gobuster</span><span>ffuf</span></dd>
+                    </div>
+                    <div class="readout-row">
+                        <dt>Building</dt>
+                        <dd class="chips"><span>Flutter</span><span>Laravel</span><span>Spring</span><span>Angular</span></dd>
+                    </div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <div class="divider"></div>
-
     <!-- ═══════ ABOUT ═══════ -->
     <section id="about">
         <div class="section-inner reveal">
-            <div class="section-label">01 // Reconnaissance</div>
-            <h2 class="section-title">About Me</h2>
+            <header class="section-head">
+                <p class="section-index">01</p>
+                <h2 class="section-title">About Me</h2>
+                <p class="section-phase">Reconnaissance</p>
+            </header>
 
-            <div class="about-grid">
+            <div class="section-body about-grid">
                 <div class="about-text">
 
                     <p>
@@ -96,18 +118,18 @@
                     </p>
 
                     <p>
-                        I hold an Erasmus Mundus Joint Master's in Applied Cybersecurity (<a href="https://cybermacs.eu/" target="_blank" style="color:var(--red); text-decoration:none;">CyberMACS</a>), where I specialized in web application and API security.
+                        I hold an Erasmus Mundus Joint Master's in Applied Cybersecurity (<a href="https://cybermacs.eu/" target="_blank">CyberMACS</a>), where I specialized in web application and API security.
                     </p>
 
                     <p>
                         Some things I've been working on:
                     </p>
-                    <ul class="about-text">
-                        <li class="about-text">Penetration testing & vulnerability assessment (OWASP Top 10, IDOR, SQLi, Broken Access Control, Active Directory)</li>
-                        <li class="about-text">Building a defensive SIEM pipeline with Kibana, Elasticsearch, and Filebeat during my internship at A1 Macedonia</li>
-                        <li class="about-text">CTF competitions as a way to sharpen practical skills: 3rd place at CE3 (CRDF Global & SANS), ByteBreach Beyond Machine Cybersecurity Challenges, HTB Seasonal, Challenges and CTF, Tryhackme</li>
+                    <ul class="about-list">
+                        <li>Penetration testing &amp; vulnerability assessment (OWASP Top 10, IDOR, SQLi, Broken Access Control, Active Directory)</li>
+                        <li>Building a defensive SIEM pipeline with Kibana, Elasticsearch, and Filebeat during my internship at A1 Macedonia</li>
+                        <li>CTF competitions as a way to sharpen practical skills: 3rd place at CE3 (CRDF Global &amp; SANS), ByteBreach Beyond Machine Cybersecurity Challenges, HTB Seasonal, Challenges and CTF, TryHackMe</li>
                     </ul>
-                    
+
                 </div>
                 <div class="stats-grid">
                     <div class="stat-card">
@@ -115,7 +137,7 @@
                         <div class="stat-label">Years Experience</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number">40+</div>
+                        <div class="stat-number">70+</div>
                         <div class="stat-label">HTB Machines Pwned</div>
                     </div>
                     <div class="stat-card">
@@ -132,15 +154,16 @@
     </section>
 
 
-    <div class="divider"></div>
-
     <!-- ═══════ WORKS ═══════ -->
     <section id="works">
         <div class="section-inner reveal">
-            <div class="section-label">02 // Delivery</div>
-            <h2 class="section-title">Selected Works</h2>
+            <header class="section-head">
+                <p class="section-index">02</p>
+                <h2 class="section-title">Selected Works</h2>
+                <p class="section-phase">Delivery</p>
+            </header>
 
-            <div class="works-grid">
+            <div class="section-body works-grid">
                 <a class="work-card" href="https://onelink.to/p6qcyn" target="_blank">
                     <img src="https://shadowroot23.sirv.com/Images/works/iams.webp" alt="IAMS">
                     <div class="work-card-body">
@@ -173,55 +196,51 @@
         </div>
     </section>
 
-    <div class="divider"></div>
-
     <!-- ═══════ PUBLISHING ═══════ -->
     <section id="publishing">
         <div class="section-inner reveal">
-            <div class="section-label">03 // Publishing</div>
-            <h2 class="section-title">Published Packages</h2>
+            <header class="section-head">
+                <p class="section-index">03</p>
+                <h2 class="section-title">Published Packages</h2>
+                <p class="section-phase">Publishing</p>
+            </header>
 
-            <div class="pub-grid">
+            <div class="section-body pub-grid">
                 <a class="pub-card" href="https://pub.dev/packages/flutter_responsive_framework" target="_blank">
                     <img src="https://cdn-images-1.medium.com/max/1200/1*5-aoK8IBmXve5whBQM90GA.png" alt="Flutter">
                     <div>
                         <h3>Flutter Responsive Framework</h3>
-                        <p>pub.dev package</p>
+                        <p class="kind">pub.dev package</p>
                     </div>
                 </a>
                 <a class="pub-card" href="https://pub.dev/packages/ks_select_dropdown" target="_blank">
                     <img src="https://cdn-images-1.medium.com/max/1200/1*5-aoK8IBmXve5whBQM90GA.png" alt="Flutter">
                     <div>
                         <h3>KS Select Dropdown</h3>
-                        <p>pub.dev package</p>
+                        <p class="kind">pub.dev package</p>
                     </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <div class="divider"></div>
-
     <!-- ═══════ RESOURCE ═══════ -->
     <section id="resource">
         <div class="section-inner reveal">
-            <div class="section-label">04 // Resources</div>
-            <h2 class="section-title">Tips / Techniques / Tools</h2>
+            <header class="section-head">
+                <p class="section-index">04</p>
+                <h2 class="section-title">Techniques &amp; Tools</h2>
+                <p class="section-phase">Resources I keep public</p>
+            </header>
 
-            <div class="pub-grid">
+            <div class="section-body pub-stack">
                 <a class="pub-card" href="https://sowatkheang.github.io/ad_attack_playbook/" target="_blank">
-
-                    <img src="https://e7.pngegg.com/pngimages/530/851/png-clipart-windows-active-directory-logo-active-directory-federation-services-microsoft-ado-net-data-provider-multi-factor-authentication-active-directory-blue-angle-thumbnail.png" alt="Windows AD">
+                    <img src="https://e7.pngegg.com/pngimages/530/851/png-clipart-windows-active-directory-logo-active-directory-federation-services-microsoft-ado-net-data-provider-multi-factor-authentication-active-directory-blue-angle-thumbnail.png" alt="Windows Active Directory">
                     <div>
                         <h3>Windows AD Attack Playbook</h3>
-                        <p>This playbook is a work in progress based on my personal experience with HTB machines. I’m sharing it to document my learning journey and hopefully provide a helpful reference for others exploring Windows Active Directory.</p>
+                        <p>A work in progress built from my own runs at HTB machines. I keep it public to document the learning and to give anyone else working through Active Directory a reference.</p>
                     </div>
                 </a>
-            </div>
-            
-            <br />
-
-            <div class="pub-grid">
                 <a class="pub-card" href="https://github.com/SowatKheang/telegram_forensics_android_case_study" target="_blank">
                     <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram">
                     <div>
@@ -231,42 +250,41 @@
                 </a>
             </div>
         </div>
-
     </section>
 
     <!-- ═══════ POCS ═══════ -->
     <section id="poc">
         <div class="section-inner reveal">
-            <div class="section-label">05 // Exploitation Learning</div>
-            <h2 class="section-title">Proofs of Concept</h2>
+            <header class="section-head">
+                <p class="section-index">05</p>
+                <h2 class="section-title">Proofs of Concept</h2>
+                <p class="section-phase">Exploitation</p>
+            </header>
 
-            <div class="pub-grid">
+            <div class="section-body pub-stack">
                 <a class="pub-card" href="https://github.com/SowatKheang/CVE_2026_2576_PoC" target="_blank">
-                    <img src="https://businessdirectoryplugin.com/wp-content/uploads/2021/02/logo.png" alt="Flutter">
+                    <img src="https://businessdirectoryplugin.com/wp-content/uploads/2021/02/logo.png" alt="Business Directory Plugin">
                     <div>
-                        <h3>CVE-2026-2576 PoC</h3>
-                        <p>Proof of Concept for CVE-2026-2576 - Business Directory Plugin SQLi</p>
-                        <p>
-                            - Unauthenticated Time-Based Blind SQL Injection
-                        </p>
-                        <p>
-                            - Business Directory Plugin for WordPress ≤ 6.4.21
-                        </p>
-                    </div>  
+                        <h3>CVE-2026-2576</h3>
+                        <p>Unauthenticated time-based blind SQL injection in the Business Directory Plugin for WordPress, version 6.4.21 and below.</p>
+                        <p class="kind">Proof of concept on GitHub</p>
+                    </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <div class="divider"></div>
-
     <!-- ═══════ CERTIFICATES ═══════ -->
     <section id="certificates">
         <div class="section-inner reveal">
-            <div class="section-label">06 // Persistence</div>
-            <h2 class="section-title">Certifications</h2>
+            <header class="section-head">
+                <p class="section-index">06</p>
+                <h2 class="section-title">Certifications</h2>
+                <p class="section-phase">Persistence</p>
+            </header>
 
-            <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Click the image to view the blog post; some may not be available. coming soon</p>
+            <div class="section-body">
+            <p class="note">Open a badge to read the write-up behind it. A few are still being written.</p>
 
             <div class="certs-grid">
 
@@ -323,110 +341,98 @@
                     <div class="cert-card-label">Advent of Cyber 2025 — TryHackMe</div>
                 </a>
             </div>
+            </div>
         </div>
     </section>
     
-    <div class="divider"></div>
-
     <!-- ═══════ CTF ═══════ -->
     <section id="ctf">
         <div class="section-inner reveal">
-            <div class="section-label">07 // Scanning</div>
-            <h2 class="section-title">Capture The Flag</h2>
+            <header class="section-head">
+                <p class="section-index">07</p>
+                <h2 class="section-title">Capture The Flag</h2>
+                <p class="section-phase">Competition</p>
+            </header>
 
-            <!-- HTB Cyber Apocalypse 2026 -->
-            <div class="htb-difficulty">
-                <div class="htb-difficulty-label diff-ctf"><span class="dot"></span>HTB Cyber Apocalypse 2026</div>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Coding, Secure Coding, PWN, Crypto, AI-ML</p>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Click the image to view the writeup</p>
-                <div class="htb-machines">
-                    <a class="htb-badge" href="https://sowatkheang.github.io/Cyber-Apocalypse-CTF-2026" target="_blank">
-                        <span class="htb-badge"><img src="https://s3.eu-central-1.amazonaws.com/htb-ctf-prod-public-storage/ctf/banners/gxpkodoFDb9oIfcKz6Pgn8L8HAXPXfuhYCDMMO72.jpg" alt="HTB Cyber Apocalypse 2026"></span>
-                    </a>
-                </div>
-            </div>
-            
-            <!-- SANS Euro CTF Championship -->
-            <div class="htb-difficulty">
-                <div class="htb-difficulty-label diff-ctf"><span class="dot"></span>SANS Euro CTF Championship 2026</div>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">incident response, threat detection, exploitation, and security operations</p>
-                <div class="htb-machines">
-                    <a class="htb-badge" href="https://assets.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt0f3e054187a779d3/ctf-european-championship-2026-certificate?is=5a08fc6c396a1e8f4388ac6cb7536a2a7640eed1d2cf0bf45ab126619e91e22b" target="_blank">
-                        <span class="htb-badge"><img src="https://shadowroot23.sirv.com/Images/certs/sans_euro_ctf.png" alt="CE3 CTF"></span>
-                    </a>
-                </div>
-            </div>
+            <div class="section-body">
+            <p class="note">Open an event for its write-up, certificate, or scoreboard.</p>
 
-            <!-- ByteBreach 2026.1 -->
-            <div class="htb-difficulty">
-                <div class="htb-difficulty-label diff-ctf"><span class="dot"></span>ByteBreach CTF 2026.1 (Successful Completer)</div>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">OSINT, cryptography, web security, steganography, forensics, and more</p>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Click the image to view the writeup</p>
-                <div class="htb-machines">
-                    <a class="htb-badge" href="https://tinyurl.com/bytebreach2026-1" target="_blank">
-                        <span class="htb-badge"><img src="https://challenge.beyondmachines.net/img/bytebreach2026.1.jpg" alt="ByteBreach CTF"></span>
-                    </a>
-                </div>
-            </div>
-                
+            <div class="event-grid">
+                <a class="event-card" href="https://sowatkheang.github.io/Cyber-Apocalypse-CTF-2026" target="_blank">
+                    <img src="https://s3.eu-central-1.amazonaws.com/htb-ctf-prod-public-storage/ctf/banners/gxpkodoFDb9oIfcKz6Pgn8L8HAXPXfuhYCDMMO72.jpg" alt="HTB Cyber Apocalypse 2026">
+                    <div class="event-body">
+                        <h3>HTB Cyber Apocalypse 2026</h3>
+                        <p class="event-topics">Coding, secure coding, pwn, crypto, AI/ML</p>
+                    </div>
+                </a>
 
-            <!-- ByteBreach 2025.2 -->
-            <div class="htb-difficulty">
-                <div class="htb-difficulty-label diff-ctf"><span class="dot"></span>ByteBreach CTF 2025.2 (Runner Up)</div>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">OSINT, cryptography, web security, and more</p>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Click the image to view the writeup</p>
-                <div class="htb-machines">
-                    <a class="htb-badge" href="https://tinyurl.com/bytebreach2025-2" target="_blank">
-                        <span class="htb-badge"><img src="https://challenge.beyondmachines.net/img/bytebreach.jpg" alt="ByteBreach CTF"></span>
-                    </a>
-                </div>
-            </div>
+                <a class="event-card" href="https://assets.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt0f3e054187a779d3/ctf-european-championship-2026-certificate?is=5a08fc6c396a1e8f4388ac6cb7536a2a7640eed1d2cf0bf45ab126619e91e22b" target="_blank">
+                    <img src="https://shadowroot23.sirv.com/Images/certs/sans_euro_ctf.png" alt="SANS Euro CTF Championship 2026">
+                    <div class="event-body">
+                        <h3>SANS Euro CTF Championship 2026</h3>
+                        <p class="event-topics">Incident response, threat detection, exploitation, security operations</p>
+                    </div>
+                </a>
 
-            <!-- CYBERSTUDENTS Advent of CTF 2025 -->
-            <div class="htb-difficulty">
-                <div class="htb-difficulty-label diff-ctf"><span class="dot"></span>CYBERSTUDENTS Advent of CTF 2025</div>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Cryptography, web, forensics, binary exploitation, reversing, misc, forensics</p>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Click the image to view the writeup</p>
-                <div class="htb-machines">
-                    <a class="htb-badge" href="https://github.com/SowatKheang/advent_of_ctf_2025_writeup" target="_blank">
-                        <span class="htb-badge"><img src="https://cyberstudents.net/advent/2025/twitter-image.png?3f571b9b6e70966f" alt="CYBERSTUDENTS Advent of CTF 2025"></span>
-                    </a>
-                </div>
-            </div>
+                <a class="event-card" href="https://tinyurl.com/bytebreach2026-1" target="_blank">
+                    <img src="https://challenge.beyondmachines.net/img/bytebreach2026.1.jpg" alt="ByteBreach CTF 2026.1">
+                    <div class="event-body">
+                        <h3>ByteBreach CTF 2026.1</h3>
+                        <p class="event-result">Successful completer</p>
+                        <p class="event-topics">OSINT, cryptography, web security, steganography, forensics</p>
+                    </div>
+                </a>
 
-            <!-- HTB university CTF 2025  -->
-            <div class="htb-difficulty">
-                <div class="htb-difficulty-label diff-ctf"><span class="dot"></span>HTB University TEAM CTF 2025</div>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Cryptography, Pwn, Web, Forensics, Reversing, Coding, OSINT</p>
-                <div class="htb-machines">
-                    <a class="htb-badge" href="https://shadowroot23.sirv.com/Images/certs/finki_ukim_htb_university_ctf.png" target="_blank">
-                        <span class="htb-badge"><img src="https://shadowroot23.sirv.com/Images/certs/finki_ukim_htb_university_ctf.png" alt="HTB University CTF"></span>
-                    </a>
-                </div>
-            </div>
+                <a class="event-card" href="https://tinyurl.com/bytebreach2025-2" target="_blank">
+                    <img src="https://challenge.beyondmachines.net/img/bytebreach.jpg" alt="ByteBreach CTF 2025.2">
+                    <div class="event-body">
+                        <h3>ByteBreach CTF 2025.2</h3>
+                        <p class="event-result">Runner up</p>
+                        <p class="event-topics">OSINT, cryptography, web security</p>
+                    </div>
+                </a>
 
-            <!-- CE3 CTF -->
-            <div class="htb-difficulty">
-                <div class="htb-difficulty-label diff-ctf"><span class="dot"></span>CE3 CTF — Oct 2025</div>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1rem;">Web Exploitation, Cryptography, Digital Forensics, Incident Response</p>
-                <div class="htb-machines">
-                    <a class="htb-badge" href="https://shadowroot23.sirv.com/Images/certs/ctf_ce3.png" target="_blank">
-                        <span class="htb-badge"><img src="https://shadowroot23.sirv.com/Images/certs/ctf_ce3.png" alt="CE3 CTF"></span>
-                    </a>
-                </div>
-            </div>
+                <a class="event-card" href="https://github.com/SowatKheang/advent_of_ctf_2025_writeup" target="_blank">
+                    <img src="https://cyberstudents.net/advent/2025/twitter-image.png?3f571b9b6e70966f" alt="CyberStudents Advent of CTF 2025">
+                    <div class="event-body">
+                        <h3>CyberStudents Advent of CTF 2025</h3>
+                        <p class="event-topics">Cryptography, web, forensics, binary exploitation, reversing</p>
+                    </div>
+                </a>
 
+                <a class="event-card" href="https://shadowroot23.sirv.com/Images/certs/finki_ukim_htb_university_ctf.png" target="_blank">
+                    <img src="https://shadowroot23.sirv.com/Images/certs/finki_ukim_htb_university_ctf.png" alt="HTB University CTF 2025">
+                    <div class="event-body">
+                        <h3>HTB University CTF 2025</h3>
+                        <p class="event-result">Team event</p>
+                        <p class="event-topics">Crypto, pwn, web, forensics, reversing, coding, OSINT</p>
+                    </div>
+                </a>
+
+                <a class="event-card" href="https://shadowroot23.sirv.com/Images/certs/ctf_ce3.png" target="_blank">
+                    <img src="https://shadowroot23.sirv.com/Images/certs/ctf_ce3.png" alt="CE3 CTF, October 2025">
+                    <div class="event-body">
+                        <h3>CE3 CTF</h3>
+                        <p class="event-result">3rd place, October 2025</p>
+                        <p class="event-topics">Web exploitation, cryptography, digital forensics, incident response</p>
+                    </div>
+                </a>
+            </div>
+            </div>
         </div>
     </section>
-
-    <div class="divider"></div>
 
     <!-- ═══════ HTB ═══════ -->
     <section id="htb">
         <div class="section-inner reveal">
-            <div class="section-label">08 // Command & Control</div>
-            <h2 class="section-title">Hack The Box</h2>
-            <h2 class="section-title">Writeup for mentioned boxes comming soon ...</h2>
+            <header class="section-head">
+                <p class="section-index">08</p>
+                <h2 class="section-title">Hack The Box</h2>
+                <p class="section-phase">Command &amp; control</p>
+            </header>
+
+            <div class="section-body">
+            <p class="note">Write-ups for the boxes below are on the way. Open a badge to verify the own on Hack The Box.</p>
 
             <div class="htb-profile-banner">
                 <a href="https://app.hackthebox.com/profile/2370070" target="_blank">
@@ -548,24 +554,23 @@
                     </a>
                 </div>
             </div>
+            </div>
         </div>
     </section>
-
-    <div class="divider"></div>
 
     <!-- ═══════ FOOTER / CONTACT ═══════ -->
     <footer id="contact">
         <div class="footer-inner">
             <div class="footer-cta reveal">
-                <div class="section-label">09 // Exfil</div>
-                <h2>Let's Connect<span style="color:var(--red)">.</span></h2>
+                <p class="section-index">09</p>
+                <h2>Let's work<br>together<span style="color:var(--red)">.</span></h2>
+                <p class="footer-lead">Looking for someone who can break a system and then help you fix it? Send me a note.</p>
             </div>
 
             <div class="footer-grid">
                 <div>
-                    <div class="hero-buttons" style="margin-bottom:2rem;">
-                        <a class="btn btn-primary" href="mailto:sowatkheang14@gmail.com">Message Me</a>
-                        <a class="btn btn-ghost" href="#0">Get My CV</a>
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="mailto:sowatkheang14@gmail.com">Send a message</a>
                     </div>
 
                     <div class="social-links">
@@ -668,7 +673,7 @@
                 </div>
 
                 <div class="contact-info">
-                    <h3>Direct Line</h3>
+                    <h3>Direct line</h3>
                     <a href="mailto:sowatkheang14@gmail.com">sowatkheang14@gmail.com</a>
                     <a href="tel:+85598277788">(+855) 98 277 788</a>
                 </div>
@@ -682,9 +687,13 @@
     </footer>
 
     <script>
+        const navLinks = document.getElementById('navLinks');
+        const hamburger = document.getElementById('hamburger');
+
         // Hamburger toggle
-        document.getElementById('hamburger').addEventListener('click', () => {
-            document.getElementById('navLinks').classList.toggle('open');
+        hamburger.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', String(open));
         });
 
         // Smooth scroll for anchor links
@@ -694,10 +703,84 @@
                 if (target) {
                     e.preventDefault();
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    document.getElementById('navLinks').classList.remove('open');
+                    navLinks.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
                 }
             });
         });
+
+        // Mark the section you are reading in the nav
+        const navMap = new Map();
+        navLinks.querySelectorAll('a[href^="#"]').forEach(link => {
+            const section = document.querySelector(link.getAttribute('href'));
+            if (section) navMap.set(section, link);
+        });
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navMap.forEach(link => link.classList.remove('active'));
+                    navMap.get(entry.target).classList.add('active');
+                }
+            });
+        }, { rootMargin: '-25% 0px -70% 0px' });
+        navMap.forEach((_, section) => navObserver.observe(section));
+
+        // Pointer parallax on the certification cards.
+        // Skipped for touch pointers and when reduced motion is requested.
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        const stillness = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        if (finePointer.matches && !stillness.matches) {
+            const MAX_TILT = 6;     // degrees
+            const MAX_SHIFT = 7;    // px the image travels against the tilt
+            const EASE = 0.18;      // how fast the card catches up to the pointer
+
+            document.querySelectorAll('.cert-card').forEach(card => {
+                const image = card.querySelector('img');
+                if (!image) return;
+
+                let targetX = 0, targetY = 0;   // pointer, -1..1 from card centre
+                let currentX = 0, currentY = 0;
+                let frame = null;
+
+                const draw = () => {
+                    currentX += (targetX - currentX) * EASE;
+                    currentY += (targetY - currentY) * EASE;
+
+                    card.style.transform =
+                        `rotateY(${currentX * MAX_TILT}deg) rotateX(${-currentY * MAX_TILT}deg)`;
+                    image.style.transform =
+                        `translate3d(${-currentX * MAX_SHIFT}px, ${-currentY * MAX_SHIFT}px, 0) scale(1.05)`;
+
+                    const settled =
+                        Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001;
+                    frame = settled ? null : requestAnimationFrame(draw);
+                };
+
+                const start = () => { if (frame === null) frame = requestAnimationFrame(draw); };
+
+                card.addEventListener('pointermove', e => {
+                    if (e.pointerType === 'touch') return;
+                    const box = card.getBoundingClientRect();
+                    const x = (e.clientX - box.left) / box.width;
+                    const y = (e.clientY - box.top) / box.height;
+                    targetX = x * 2 - 1;
+                    targetY = y * 2 - 1;
+                    card.style.setProperty('--px', `${x * 100}%`);
+                    card.style.setProperty('--py', `${y * 100}%`);
+                    card.classList.add('is-tilting');
+                    start();
+                });
+
+                card.addEventListener('pointerleave', () => {
+                    if (frame !== null) { cancelAnimationFrame(frame); frame = null; }
+                    card.classList.remove('is-tilting');
+                    card.style.transform = '';
+                    image.style.transform = '';
+                    targetX = targetY = currentX = currentY = 0;
+                });
+            });
+        }
 
         // Reveal on scroll
         const reveals = document.querySelectorAll('.reveal');
